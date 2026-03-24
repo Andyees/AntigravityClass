@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mi Primer POST</title>
+    <style>
+        body { font-family: sans-serif; padding: 40px; }
+        form { background: #eee; padding: 20px; border-radius: 10px; max-width: 400px; }
+        input, textarea { width: 100%; margin: 10px 0; padding: 10px; box-sizing: border-box; }
+        #respuesta { margin-top: 20px; background: #d1ffd1; padding: 15px; display: none; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <h1>📝 Crear un Post (POST)</h1>
+    <p>Vamos a enviar estos datos a un servidor "fake" de pruebas.</p>
+
+    <form id="miForm">
+        <input type="text" id="titulo" placeholder="Título del post" required>
+        <textarea id="cuerpo" placeholder="Escribe el contenido aquí..." required></textarea>
+        <button type="submit">Enviar al Servidor</button>
+    </form>
+
+    <div id="respuesta">
+        <h3>✅ ¡Servidor recibió los datos!</h3>
+        <p id="datosRecibidos"></p>
+    </div>
+
+    <script>
+        const form = document.getElementById('miForm');
+        const resDiv = document.getElementById('respuesta');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault(); // No recargar la página
+
+            const titulo = document.getElementById('titulo').value;
+            const cuerpo = document.getElementById('cuerpo').value;
+
+            // CONFIGURACIÓN DEL POST
+            const opciones = {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    title: titulo,
+                    body: cuerpo,
+                    userId: 1
+                })
+            };
+
+            const response = await fetch('https://jsonplaceholder.typicode.com/posts', opciones);
+            const data = await response.json();
+
+            // Mostrar el resultado
+            resDiv.style.display = 'block';
+            document.getElementById('datosRecibidos').innerText = `El servidor te asignó el ID: ${data.id}`;
+            console.log("Respuesta completa del servidor:", data);
+        });
+    </script>
+</body>
+</html>

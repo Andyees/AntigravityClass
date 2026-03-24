@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejemplos Paso a Paso - Local Storage</title>
+    <style>
+        bobdy { font-family: system-ui, sans-serif; padding: 40px; line-height: 1.6; transition: background 0.3s; }
+        .section { margin-bottom: 50px; padding: 20px; border: 1px solid #ddd; border-radius: 8px; background: #fff; }
+        .dark-mode { background-color: #333; color: white; }
+        .dark-mode .section { background: #444; border-color: #555; }
+        button { padding: 10px 15px; cursor: pointer; border-radius: 5px; border: 1px solid #ccc; font-weight: bold; }
+        input { padding: 10px; border-radius: 5px; border: 1px solid #ddd; width: 250px; }
+        .display { margin-top: 15px; font-weight: bold; color: #007bff; }
+        .dark-mode .display { color: #57a6ff; }
+        code { background: #f4f4f4; padding: 2px 5px; border-radius: 3px; color: #d63384; font-size: 0.9em; }
+        .dark-mode code { background: #222; }
+    </style>
+</head>
+<body>
+
+    <h1>📝 Local Storage: Ejemplos para clase</h1>
+    <p>Estos 3 ejemplos son ideales para construir desde cero con los estudiantes.</p>
+
+    <hr>
+
+    <!-- EJEMPLO 1: LA NOTA DIGITAL -->
+    <div class="section">
+        <h2>1️⃣ La Nota Digital (String Simple)</h2>
+        <p>Escribe algo y recarga la página. <code>localStorage.setItem()</code> y <code>getItem()</code></p>
+        <input type="text" id="notaInput" placeholder="Escribe tu nota aquí...">
+        <button id="btnGuardarNota">Guardar Nota</button>
+        <div id="resultadoNota" class="display"></div>
+    </div>
+
+    <!-- EJEMPLO 2: EL CONTADOR QUE NO SE BORRA -->
+    <div class="section">
+        <h2>2️⃣ Contador Persistente (Números)</h2>
+        <p>Haz clic y refresca la página. El número NO vuelve a cero.</p>
+        <button id="btnSumar">Sumar (+1)</button>                                                                                                                
+        <button id="btnReset" style="background: #ffeded; color: #cc0000;">Reset</button>
+        <div class="display">Clicks acumulados: <span id="contadorTexto">0</span></div>
+    </div>
+
+    <!-- EJEMPLO 3: INTERRUPTOR DE TEMA -->
+    <div class="section">
+        <h2>3️⃣ Interruptor de Tema (Booleanos / Estado)</h2>
+        <p>Cambia el color de toda la página y guárdalo.</p>
+        <button id="btnTema">Cambiar Tema</button>
+    </div>
+
+    <script>
+        // --- LÓGICA EJEMPLO 1: NOTA ---
+        const notaInput = document.getElementById('notaInput');
+        const btnGuardarNota = document.getElementById('btnGuardarNota');
+        const resultadoNota = document.getElementById('resultadoNota');
+
+        // Al cargar: Leer de LocalStorage
+        const notaGuardada = localStorage.getItem('mi_nota');
+        if (notaGuardada) {
+            resultadoNota.innerText = "Guardado: " + notaGuardada;
+        }
+
+        // Al hacer clic: Guardar en LocalStorage
+        btnGuardarNota.addEventListener('click', () => {
+            const texto = notaInput.value;
+            localStorage.setItem('mi_nota', texto);
+            resultadoNota.innerText = "Guardado con éxito: " + texto;
+            notaInput.value = "";
+        });
+
+
+        // --- LÓGICA EJEMPLO 2: CONTADOR ---
+        const btnSumar = document.getElementById('btnSumar');
+        const btnReset = document.getElementById('btnReset');
+        const contadorTexto = document.getElementById('contadorTexto');
+
+        // Al cargar: Si ya existe un número, léelo, si no empieza en 0
+        let cuenta = localStorage.getItem('conteo') || 0;
+        contadorTexto.innerText = cuenta;
+
+        btnSumar.addEventListener('click', () => {
+            cuenta++; // Sumo 1 a la variable
+            contadorTexto.innerText = cuenta; // Actualizo visualmente
+            localStorage.setItem('conteo', cuenta); // Guardo en el cuaderno
+        });
+
+        btnReset.addEventListener('click', () => {
+            cuenta = 0;
+            localStorage.removeItem('conteo'); // Borro del cuaderno
+            contadorTexto.innerText = cuenta;
+        });
+
+
+        // --- LÓGICA EJEMPLO 3: TEMA ---
+        const btnTema = document.getElementById('btnTema');
+
+        // Al cargar: ¿Ya era oscuro?
+        if (localStorage.getItem('esOscuro') === 'true') {
+            document.body.classList.add('dark-mode');
+        }
+
+        btnTema.addEventListener('click', () => {
+            // "toggle" agrega la clase si no está, y la quita si sí está
+            document.body.classList.toggle('dark-mode');
+
+            // Guardar el estado actual (si tiene la clase, es true)
+            const estadoActual = document.body.classList.contains('dark-mode');
+            localStorage.setItem('esOscuro', estadoActual);
+        });
+
+    </script>
+</body>
+</html>

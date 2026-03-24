@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>🛍️ UPB Fashion Store</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f8f9fa; margin: 0; display: flex; flex-direction: column; align-items: center; }
+        header { background: #fff; width: 100%; text-align: center; padding: 20px; border-bottom: 2px solid #eee; margin-bottom: 30px; position: sticky; top: 0; z-index: 10; }
+        .filter-container { margin-bottom: 20px; }
+        select { padding: 10px; border-radius: 5px; border: 1px solid #ccc; font-size: 1rem; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; width: 90%; max-width: 1200px; padding-bottom: 50px; }
+        .card { background: #fff; padding: 20px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); display: flex; flex-direction: column; align-items: center; transition: 0.3s; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .card img { height: 200px; width: 100%; object-fit: contain; margin-bottom: 15px; }
+        .card h3 { font-size: 0.9rem; color: #333; margin: 10px 0; height: 40px; overflow: hidden; text-align: center; }
+        .price { color: #2ecc71; font-weight: bold; font-size: 1.2rem; }
+        button { background: #3b4cca; color: white; border: none; padding: 10px 20px; border-radius: 5px; margin-top: 15px; cursor: pointer; width: 100%; }
+        button:hover { background: #2a38a0; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🛍️ UPB Fashion Store</h1>
+        <div class="filter-container">
+            Filtrar: 
+            <select id="categoryFilter">
+                <option value="all">Ver todo</option>
+                <option value="men's clothing">Ropa Hombre</option>
+                <option value="women's clothing">Ropa Mujer</option>
+                <option value="jewelery">Joyería</option>
+                <option value="electronics">Electrónica</option>
+            </select>
+        </div>
+    </header>
+
+    <div class="product-grid" id="productGrid">
+        <!-- Los productos aparecerán aquí -->
+    </div>
+
+    <script>
+        const grid = document.getElementById('productGrid');
+        const filter = document.getElementById('categoryFilter');
+
+        const getProducts = async (category = "all") => {
+            grid.innerHTML = '<p>Cargando productos...</p>';
+            
+            let url = 'https://fakestoreapi.com/products';
+            if (category !== "all") {
+                url = `https://fakestoreapi.com/products/category/${category}`;
+            }
+
+            try {
+                const res = await fetch(url);
+                const products = await res.json();
+                renderProducts(products);
+            } catch (err) {
+                grid.innerHTML = '<p>Error cargando la tienda</p>';
+            }
+        };
+
+        const renderProducts = (products) => {
+            grid.innerHTML = "";
+            products.forEach(p => {
+                const card = document.createElement('div');
+                card.classList.add('card');
+                card.innerHTML = `
+                    <img src="${p.image}" alt="">
+                    <h3>${p.title}</h3>
+                    <p class="price">$${p.price}</p>
+                    <button onclick="alert('Añadido: ${p.title}')">🛒 Añadir al carrito</button>
+                `;
+                grid.appendChild(card);
+            });
+        };
+
+        filter.addEventListener('change', (e) => getProducts(e.target.value));
+
+        // Carga inicial
+        getProducts();
+    </script>
+</body>
+</html>

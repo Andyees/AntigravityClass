@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>🏳️ Atlas Mundial UPB</title>
+    <style>
+        body { font-family: 'Poppins', sans-serif; background: #eef2f7; text-align: center; margin: 0; padding: 40px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; max-width: 1200px; margin: 40px auto; }
+        .card { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .card img { width: 100%; height: 120px; border-radius: 8px; border: 1px solid #eee; object-fit: cover; }
+        .card h2 { font-size: 1.1rem; margin: 15px 0 5px 0; color: #2c3e50; }
+        .card p { margin: 2px 0; font-size: 0.85rem; color: #7f8c8d; }
+        input { padding: 12px 20px; width: 300px; border-radius: 25px; border: 1px solid #ccc; font-size: 1rem; }
+    </style>
+</head>
+<body>
+
+    <h1>🏳️ Atlas Mundial</h1>
+    <p>Busca información de cualquier país al instante</p>
+    <input type="text" id="countrySearch" placeholder="Busca un país (ej: Colombia)">
+
+    <div class="grid" id="countryGrid">
+        <!-- Países aquí -->
+    </div>
+
+    <script>
+        const grid = document.getElementById('countryGrid');
+        const input = document.getElementById('countrySearch');
+
+        const getCountries = async (name) => {
+            if (!name) return;
+            
+            grid.innerHTML = '<p>Buscando en el mapa...</p>';
+
+            try {
+                const res = await fetch(`https://restcountries.com/v3.1/name/${name}`);
+                const data = await res.json();
+
+                if (data.status === 404) throw new Error();
+
+                renderCountries(data);
+            } catch (err) {
+                grid.innerHTML = '<p>País no encontrado</p>';
+            }
+        };
+
+        const renderCountries = (countries) => {
+            grid.innerHTML = "";
+            countries.forEach(c => {
+                const card = document.createElement('div');
+                card.classList.add('card');
+                card.innerHTML = `
+                    <img src="${c.flags.png}" alt="">
+                    <h2>${c.name.common}</h2>
+                    <p>📍 Capital: ${c.capital ? c.capital[0] : 'N/A'}</p>
+                    <p>👥 Población: ${c.population.toLocaleString()}</p>
+                    <p>🌍 Región: ${c.region}</p>
+                `;
+                grid.appendChild(card);
+            });
+        };
+
+        input.addEventListener('input', () => {
+             // Retardo para no saturar la API
+            clearTimeout(window.timer);
+            window.timer = setTimeout(() => getCountries(input.value), 400);
+        });
+    </script>
+</body>
+</html>

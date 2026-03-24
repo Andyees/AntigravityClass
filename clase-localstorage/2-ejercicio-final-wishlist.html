@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio Final: Mi Lista de Deseos ❤️</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #fce4ec; display: flex; flex-direction: column; align-items: center; min-height: 100vh; margin: 0; padding-top: 50px; }
+        h1 { color: #880e4f; }
+        .productos-container { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin-top: 30px; }
+        .card { background: white; width: 220px; padding: 20px; border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); text-align: center; }
+        .card h3 { margin-bottom: 20px; }
+        .btn-favorito { background: none; border: 2px solid #e91e63; color: #e91e63; padding: 10px 20px; border-radius: 25px; cursor: pointer; font-size: 1.2rem; transition: all 0.3s; font-weight: bold; }
+        /* Clase cuando es favorito */
+        .card.active .btn-favorito { background-color: #e91e63; color: white; transform: scale(1.1); }
+        .card.active .btn-favorito::before { content: "❤️ "; }
+        .card:not(.active) .btn-favorito::before { content: "🤍 "; }
+    </style>
+</head>
+<body>
+
+    <h1>🎁 Mi Lista de Deseos (Local Storage)</h1>
+    <p>¡Haz clic en el corazón para guardarlos para siempre!</p>
+
+    <div class="productos-container">
+        <!-- Producto 1 -->
+        <div class="card" id="p1">
+            <h3>🎮 Consola Pro</h3>
+            <button class="btn-favorito" onclick="toggleFavorito('p1')">Favorito</button>
+        </div>
+
+        <!-- Producto 2 -->
+        <div class="card" id="p2">
+            <h3>🎧 Auriculares Hi-Fi</h3>
+            <button class="btn-favorito" onclick="toggleFavorito('p2')">Favorito</button>
+        </div>
+
+        <!-- Producto 3 -->
+        <div class="card" id="p3">
+            <h3>⌚ Smartwatch S8</h3>
+            <button class="btn-favorito" onclick="toggleFavorito('p3')">Favorito</button>
+        </div>
+              <div class="card" id="p1">
+            <h3>🎮 Consola Pro</h3>
+            <button class="btn-favorito" onclick="toggleFavorito('p1')">Favorito</button>
+        </div>
+
+        <!-- Producto 2 -->
+        <div class="card " id="p2">
+            <h3>🎧 Auriculares Hi-Fi</h3>
+            <button class="btn-favorito" onclick="toggleFavorito('p2')">Favorito</button>
+        </div>
+
+        <!-- Producto 3 -->
+        <div class="card" id="p3">
+            <h3>⌚ Smartwatch S8</h3>
+            <button class="btn-favorito" onclick="toggleFavorito('p3')">Favorito</button>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. CONFIGURACIÓN INICIAL ---
+        // Lista donde guardaremos los IDs de los favoritos (ej: ["p1", "p3"])
+        let misFavoritos = [];
+
+        // --- 2. CARGAR AL INICIAR ---
+        function cargarFavoritos() {
+            const guardados = localStorage.getItem('mi_wishlist');
+            
+            if (guardados) {
+                // ¡IMPORTANTE! De texto a Array
+                misFavoritos = JSON.parse(guardados);
+
+                // Recorrer los IDs guardados y encender la clase "active"
+                misFavoritos.forEach(id => {
+                    const card = document.getElementById(id);
+                    if (card) card.classList.add('active');
+                });
+            }
+        }
+
+        // --- 3. FUNCIÓN PARA AGREGAR/QUITAR (Toggle) ---
+        function toggleFavorito(id) {
+            const card = document.getElementById(id);
+
+            if (misFavoritos.includes(id)) {
+                // Si YA está: lo quitamos del array
+                misFavoritos = misFavoritos.filter(item => item !== id);
+                card.classList.remove('active');
+            } else {
+                // Si NO está: lo agregamos al array
+                misFavoritos.push(id);
+                card.classList.add('active');
+            }
+
+            // --- 4. GUARDAR CAMBIOS ---
+            // ¡IMPORTANTE! De Array a texto
+            localStorage.setItem('mi_wishlist', JSON.stringify(misFavoritos));
+        }
+  
+
+        // Arrancar la carga de datos nada más abrir la página
+        cargarFavoritos();
+
+    </script>
+</body>
+</html>

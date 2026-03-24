@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>🎬 Cine-Guía UPB</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #141414; color: white; display: flex; flex-direction: column; align-items: center; padding: 40px; }
+        .search-container { margin-bottom: 50px; }
+        input { padding: 15px 25px; border-radius: 30px; border: none; width: 400px; font-size: 1.1rem; outline: none; background: #333; color: white; }
+        .movie-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 30px; width: 100%; max-width: 1200px; }
+        .movie-card { background: #1f1f1f; border-radius: 10px; overflow: hidden; transition: 0.3s; cursor: pointer; }
+        .movie-card:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(229, 9, 20, 0.5); }
+        .movie-card img { width: 100%; height: 300px; object-fit: cover; }
+        .info { padding: 15px; }
+        .info h3 { margin: 0; font-size: 1rem; color: #e50914; }
+        .info p { font-size: 0.8rem; color: #aaa; margin: 5px 0; }
+    </style>
+</head>
+<body>
+
+    <div class="search-container">
+        <h1>🎬 Cine-Guía</h1>
+        <input type="text" id="movieSearch" placeholder="Busca una serie o película...">
+    </div>
+
+    <div class="movie-grid" id="movieGrid">
+        <!-- Los resultados aparecerán aquí -->
+    </div>
+
+    <script>
+        const grid = document.getElementById('movieGrid');
+        const searchInput = document.getElementById('movieSearch');
+
+        const searchShows = async (query) => {
+            if (query.length < 3) return; // Esperar a que escriba 3 letras
+
+            grid.innerHTML = '<p>Buscando...</p>';
+
+            try {
+                // TVMaze API es genial porque es abierta y potente
+                const res = await fetch(`https://api.tvmaze.com/search/shows?q=${query}`);
+                const data = await res.json();
+
+                renderMovies(data);
+            } catch (err) {
+                grid.innerHTML = '<p>Error en la conexión</p>';
+            }
+        };
+
+        const renderMovies = (movies) => {
+            grid.innerHTML = "";
+            movies.forEach(item => {
+                const show = item.show;
+                const card = document.createElement('div');
+                card.classList.add('movie-card');
+
+                // Si no hay imagen, usamos un placeholder
+                const imgUrl = show.image ? show.image.medium : 'https://via.placeholder.com/210x295/333/fff?text=No+Image';
+
+                card.innerHTML = `
+                    <img src="${imgUrl}" alt="${show.name}">
+                    <div class="info">
+                        <h3>${show.name}</h3>
+                        <p>Género: ${show.genres.join(', ') || 'N/A'}</p>
+                        <p>Rating: ⭐ ${show.rating.average || '?'}</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        };
+
+        // Escuchar mientras el usuario escribe (con un pequeño delay)
+        let timer;
+        searchInput.addEventListener('input', () => {
+            clearTimeout(timer);
+            timer = setTimeout(() => searchShows(searchInput.value), 500);
+        });
+    </script>
+</body>
+</html>

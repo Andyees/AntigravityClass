@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fotos de Perritos</title>
+    <style>
+        body { text-align: center; font-family: sans-serif; padding-top: 50px; background: #f0f0f0; }
+        img { width: 300px; height: 300px; object-fit: cover; border-radius: 20px; border: 5px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        button { padding: 10px 20px; font-size: 1.2rem; cursor: pointer; background: #ff4757; color: white; border: none; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <h1>🐶 Generador de Alegría</h1>
+    <div id="contenedor">
+        <img id="fotoPerro" src="https://via.placeholder.com/300" alt="Cargando...">
+    </div>
+    <br>
+    <button id="btnCargar">¡Otro perrito!</button>
+
+    <script>
+        const imagen = document.getElementById('fotoPerro');
+        const boton = document.getElementById('btnCargar');
+
+        const cargarPerrito = async () => {
+            // 1. Llamada a la API de Dog CEO
+            const res = await fetch('https://dog.ceo/api/breeds/image/random');
+            const data = await res.json();
+
+            // 2. Actualizar el DOM (la imagen)
+            imagen.src = data.message;
+        };
+
+        boton.addEventListener('click', cargarPerrito);
+        
+        // Carga uno al abrir la página
+        cargarPerrito();
+    </script>
+</body>
+</html>

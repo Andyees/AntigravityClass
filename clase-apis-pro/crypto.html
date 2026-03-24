@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Dashboard | UPB Pro</title>
+    <link rel="stylesheet" href="crypto.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="logo">🚀 CryptoPro</div>
+            <nav>
+                <div class="nav-item active">Dashboard</div>
+                <div class="nav-item">Mercado</div>
+                <div class="nav-item">Cartera</div>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <header>
+                <h2>Panel de Control</h2>
+                <div class="actions">
+                    <span id="lastUpdate">Última actualización: --</span>
+                    <button id="refreshBtn">Actualizar Ahora</button>
+                </div>
+            </header>
+
+            <div class="stats-grid" id="cryptoGrid">
+                <!-- Skeletons iniciales -->
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+            </div>
+
+            <section class="add-coin">
+                <h3>Simular Inversión (POST)</h3>
+                <form id="investForm">
+                    <input type="text" id="coinName" placeholder="Nombre Moneda" required>
+                    <input type="number" id="coinAmount" placeholder="Cantidad USD" required>
+                    <button type="submit">Invertir</button>
+                </form>
+                <div id="formMsg"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="crypto.js"></script>
+</body>
+</html>

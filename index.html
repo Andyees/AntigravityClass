@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS desde Cero hasta Pro 🚀 - Clase Interactiva</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <h1>🎨 CSS desde Cero hasta Pro</h1>
+            <p class="subtitle">Aprende CSS de forma visual y práctica</p>
+        </div>
+    </header>
+
+    <!-- Navegación de Niveles -->
+    <nav class="level-nav">
+        <div class="container">
+            <a href="#nivel1" class="nav-link">🟢 Nivel 1</a>
+            <a href="#nivel2" class="nav-link">🟡 Nivel 2</a>
+            <a href="#nivel3" class="nav-link">🔵 Nivel 3</a>
+            <a href="#nivel4" class="nav-link">🟣 Nivel 4</a>
+            <a href="#nivel5" class="nav-link">🔴 Nivel 5</a>
+        </div>
+    </nav>
+
+    <!-- NIVEL 1 -->
+    <section id="nivel1" class="level-section">
+        <div class="container">
+            <div class="level-header">
+                <h2>🟢 NIVEL 1 – Lo Básico (Impacto Inmediato)</h2>
+                <p>Conceptos fundamentales que dan resultados visuales instantáneos</p>
+            </div>
+
+            <!-- Ejercicio 1: Colores y Fondo -->
+            <div class="exercise-card">
+                <div class="exercise-header">
+                    <h3>1️⃣ Colores y Fondo</h3>
+                    <span class="badge">color, background-color, gradients</span>
+                </div>
+                
+                <div class="exercise-content">
+                    <div class="explanation">
+                        <h4>🎯 Objetivo:</h4>
+                        <p>Entender cómo aplicar colores sólidos y degradados a elementos</p>
+                        
+                        <h4>📝 Conceptos:</h4>
+                        <ul>
+                            <li><code>background-color</code>: Color de fondo sólido</li>
+                            <li><code>color</code>: Color del texto</li>
+                            <li><code>linear-gradient()</code>: Degradados lineales</li>
+                        </ul>
+                    </div>
+
+                    <div class="demo-area">
+                        <h4>💡 Demo Visual:</h4>
+                        <div class="demo-grid">
+                            <div class="box box-red">
+                                <p>Fondo Rojo</p>
+                            </div>
+                            <div class="box box-blue">
+                                <p>Fondo Azul</p>
+                            </div>
+                            <div class="box box-gradient">
+                                <p>Degradado</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="code-section">
+                        <h4>💻 Código CSS:</h4>
+                        <pre><code>.box {
+  width: 150px;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  border-radius: 8px;
+}
+
+.box-red {
+  background-color: #ff6b6b;
+}
+
+.box-blue {
+  background-color: #4ecdc4;
+}
+
+.box-gradient {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejercicio 2: Bordes y Esquinas -->
+            <div class="exercise-card">
+                <div class="exercise-header">
+                    <h3>2️⃣ Bordes y Esquinas</h3>
+                    <span class="badge">border, border-radius</span>
+                </div>
+                
+                <div class="exercise-content">
+                    <div class="explanation">
+                        <h4>🎯 Objetivo:</h4>
+                        <p>Convertir un cuadrado simple en una tarjeta moderna con bordes y esquinas redondeadas</p>
+                        
+                        <h4>📝 Conceptos:</h4>
+                        <ul>
+                            <li><code>border</code>: Añade bordes a los elementos</li>
+                            <li><code>border-radius</code>: Redondea las esquinas</li>
+                            <li>Tarjetas UI modernas</li>
+                        </ul>
+                    </div>
+
+                    <div class="demo-area">
+                        <h4>💡 Demo Visual:</h4>
+                        <div class="demo-grid">
+                            <div class="card-demo card-basic">
+                                <p>Sin border-radius</p>
+                            </div>
+                            <div class="card-demo card-rounded">
+                                <p>Con border-radius: 12px</p>
+                            </div>
+                            <div class="card-demo card-modern">
+                                <p>Tarjeta Moderna</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="code-section">
+                        <h4>💻 Código CSS:</h4>
+                        <pre><code>.card-basic {
+  border: 2px solid #ccc;
+  /* Sin border-radius */
+}
+
+.card-rounded {
+  border: 2px solid #667eea;
+  border-radius: 12px;
+}
+
+.card-modern {
+  border: 2px solid #764ba2;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #667eea22 0%, #764ba222 100%);
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejercicio 3: Texto Bonito -->
+            <div class="exercise-card">
+                <div class="exercise-header">
+                    <h3>3️⃣ Texto Bonito</h3>
+                    <span class="badge">font-size, font-weight, text-align</span>
+                </div>
+                
+                <div class="exercise-content">
+                    <div class="explanation">
+                        <h4>🎯 Objetivo:</h4>
+                        <p>Diseñar un título tipo landing page profesional</p>
+                        
+                        <h4>📝 Conceptos:</h4>
+                        <ul>
+                            <li><code>font-size</code>: Tamaño del texto</li>
+                            <li><code>font-weight</code>: Grosor del texto (bold, normal, etc.)</li>
+                            <li><code>text-align</code>: Alineación del texto</li>
+                        </ul>
+                    </div>
+
+                    <div class="demo-area">
+                        <h4>💡 Demo Visual:</h4>
+                        <div class="text-demos">
+                            <h1 class="title-basic">Título Básico</h1>
+                            <h1 class="title-styled">Título Estilizado 🚀</h1>
+                            <h1 class="title-hero">Título Hero Premium ✨</h1>
+                        </div>
+                    </div>
+
+                    <div class="code-section">
+                        <h4>💻 Código CSS:</h4>
+                        <pre><code>.title-basic {
+  /* Estilos por defecto del navegador */
+}
+
+.title-styled {
+  font-size: 40px;
+  font-weight: bold;
+  text-align: center;
+  color: #667eea;
+}
+
+.title-hero {
+  font-size: 48px;
+  font-weight: 800;
+  text-align: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NIVEL 2 -->
+    <section id="nivel2" class="level-section">
+        <div class="container">
+            <div class="level-header">
+                <h2>🟡 NIVEL 2 – Espaciado (Aquí se iluminan 💡)</h2>
+                <p>El momento "aaaah ya entendí" del CSS</p>
+            </div>
+
+            <!-- Ejercicio 4: Margin vs Padding -->
+            <div class="exercise-card">
+                <div class="exercise-header">
+                    <h3>4️⃣ Margin vs Padding (EL CLÁSICO)</h3>
+                    <span class="badge">margin, padding</span>
+                </div>
+                
+                <div class="exercise-content">
+                    <div class="explanation">
+                        <h4>🎯 Objetivo:</h4>
+                        <p>Entender la diferencia visual entre margin (espacio exterior) y padding (espacio interior)</p>
+                        
+                        <h4>📝 Conceptos:</h4>
+                        <ul>
+                            <li><code>margin</code>: Espacio FUERA del elemento (separa de otros elementos)</li>
+                            <li><code>padding</code>: Espacio DENTRO del elemento (separa el contenido del borde)</li>
+                            <li>La diferencia es crucial para layouts</li>
+                        </ul>
+                    </div>
+
+                    <div class="demo-area">
+                        <h4>💡 Demo Visual:</h4>
+                        <div class="spacing-demo">
+                            <div class="spacing-container">
+                                <div class="box-margin">
+                                    <div class="inner-content">MARGIN</div>
+                                </div>
+                                <p class="demo-label">↑ Espacio FUERA (naranja)</p>
+                            </div>
+                            <div class="spacing-container">
+                                <div class="box-padding">
+                                    <div class="inner-content">PADDING</div>
+                                </div>
+                                <p class="demo-label">↑ Espacio DENTRO (verde)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="code-section">
+                        <h4>💻 Código CSS:</h4>
+                        <pre><code>.box-margin {
+  background-color: #ff9f43;
+  margin: 30px; /* Espacio FUERA */
+  padding: 0;
+}
+
+.box-padding {
+  background-color: #26de81;
+  margin: 0;
+  padding: 30px; /* Espacio DENTRO */
+}
+
+.inner-content {
+  background-color: white;
+  padding: 20px;
+  text-align: center;
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejercicio 5: Box Model -->
+            <div class="exercise-card">
+                <div class="exercise-header">
+                    <h3>5️⃣ El Box Model en Vivo</h3>
+                    <span class="badge">width, padding, border, box-sizing</span>
+                </div>
+                
+                <div class="exercise-content">
+                    <div class="explanation">
+                        <h4>🎯 Objetivo:</h4>
+                        <p>Explicar por qué una caja "crece" aunque tenga width: 200px</p>
+                        
+                        <h4>📝 Conceptos:</h4>
+                        <ul>
+                            <li>Por defecto: width + padding + border = tamaño total</li>
+                            <li><code>box-sizing: border-box</code>: incluye padding y border en el width</li>
+                            <li>Esto es FUNDAMENTAL para layouts precisos</li>
+                        </ul>
+                    </div>
+
+                    <div class="demo-area">
+                        <h4>💡 Demo Visual:</h4>
+                        <div class="boxmodel-demo">
+                            <div class="box-content-box">
+                                <p><strong>Sin border-box</strong></p>
+                                <p>width: 200px</p>
+                                <p>padding: 20px</p>
+                                <p>border: 5px</p>
+                                <p class="total">Total: 250px 😱</p>
+                            </div>
+                            <div class="box-border-box">
+                                <p><strong>Con border-box</strong></p>
+                                <p>width: 200px</p>
+                                <p>padding: 20px</p>
+                                <p>border: 5px</p>
+                                <p class="total">Total: 200px ✅</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="code-section">
+                        <h4>💻 Código CSS:</h4>
+                        <pre><code>.box-content-box {
+  width: 200px;
+  padding: 20px;
+  border: 5px solid #e74c3c;
+  box-sizing: content-box; /* Por defecto */
+  /* Tamaño real: 200 + 40 + 10 = 250px */
+}
+
+.box-border-box {
+  width: 200px;
+  padding: 20px;
+  border: 5px solid #2ecc71;
+  box-sizing: border-box; /* ¡Recomendado! */
+  /* Tamaño real: 200px (incluye todo) */
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NIVEL 3 -->
+    <section id="nivel3" class="level-section">
+        <div class="container">
+            <div class="level-header">
+                <h2>🔵 NIVEL 3 – Layouts (La Magia Real)</h2>
+                <p>Flexbox y Grid: las herramientas que cambian todo</p>
+            </div>
+
+            <!-- Ejercicio 6: Flexbox Básico -->
+            <div class="exercise-card">
+                <div class="exercise-header">
+                    <h3>6️⃣ Flexbox Básico</h3>
+                    <span class="badge">display: flex, justify-content, align-items</span>
+                </div>
+                
+                <div class="exercise-content">
+                    <div class="explanation">
+                        <h4>🎯 Objetivo:</h4>
+                        <p>Alinear elementos de forma fácil y flexible</p>
+                        
+                        <h4>📝 Conceptos:</h4>
+                        <ul>
+                            <li><code>display: flex</code>: Activa el modo flexbox</li>
+                            <li><code>justify-content</code>: Alineación horizontal</li>
+                            <li><code>align-items</code>: Alineación vertical</li>
+                            <li><code>gap</code>: Espacio entre elementos</li>
+                        </ul>
+                    </div>
+
+                    <div class="demo-area">
+                        <h4>💡 Demo Visual:</h4>
+                        <div class="flex-demos">
+                            <div class="flex-container flex-start">
+                                <div class="flex-item">1</div>
+                                <div class="flex-item">2</div>
+                                <div class="flex-item">3</div>
+                            </div>
+                            <p class="demo-label">justify-content: flex-start</p>
+
+                            <div class="flex-container flex-center">
+                                <div class="flex-item">1</div>
+                                <div class="flex-item">2</div>
+                                <div class="flex-item">3</div>
+                            </div>
+                            <p class="demo-label">justify-content: center</p>
+
+                            <div class="flex-container flex-between">
+                                <div class="flex-item">1</div>
+                                <div class="flex-item">2</div>
+                                <div class="flex-item">3</div>
+                            </div>
+                            <p class="demo-label">justify-content: space-between</p>
+                        </div>
+                    </div>
+
+                    <div class="code-section">
+                        <h4>💻 Código CSS:</h4>
+                        <pre><code>.flex-container {
+  display: flex;
+  gap: 10px;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.flex-start {
+  justify-content: flex-start;
+}
+
+.flex-center {
+  justify-content: center;
+}
+
+.flex-between {
+  justify-content: space-between;
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejercicio 7: Navbar Real -->
+            <div class="exercise-card">
+                <div class="exercise-header">
+                    <h3>7️⃣ Navbar Real</h3>
+                    <span class="badge">Flexbox aplicado</span>
+                </div>
+                
+                <div class="exercise-content">
+                    <div class="explanation">
+                        <h4>🎯 Objetivo:</h4>
+                        <p>Crear una barra de navegación profesional: logo a la izquierda, menú a la derecha</p>
+                        
+                        <h4>📝 Conceptos:</h4>
+                        <ul>
+                            <li>Flexbox en la vida real</li>
+                            <li><code>justify-content: space-between</code> para separar elementos</li>
+                            <li>🔥 Este ejercicio vende CSS</li>
+                        </ul>
+                    </div>
+
+                    <div class="demo-area">
+                        <h4>💡 Demo Visual:</h4>
+                        <nav class="demo-navbar">
+                            <div class="logo">🚀 MiLogo</div>
+                            <ul class="nav-menu">
+                                <li><a href="#inicio">Inicio</a></li>
+                                <li><a href="#servicios">Servicios</a></li>
+                                <li><a href="#contacto">Contacto</a></li>
+                            </ul>
+                        </nav>
+                    </div>
+
+                    <div class="code-section">
+                        <h4>💻 Código CSS:</h4>
+                        <pre><code>.demo-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.nav-menu {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-menu a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejercicio 8: Grid Visual -->
+            <div class="exercise-card">
+                <div class="exercise-header">
+                    <h3>8️⃣ Grid Visual</h3>
+                    <span class="badge">display: grid, grid-template-columns</span>
+                </div>
+                
+                <div class="exercise-content">
+                    <div class="explanation">
+                        <h4>🎯 Objetivo:</h4>
+                        <p>Crear una galería tipo Instagram con filas y columnas</p>
+                        
+                        <h4>📝 Conceptos:</h4>
+                        <ul>
+                            <li><code>display: grid</code>: Activa el modo grid</li>
+                            <li><code>grid-template-columns</code>: Define columnas</li>
+                            <li><code>repeat()</code>: Repite patrones</li>
+                            <li><code>gap</code>: Espacio entre elementos</li>
+                        </ul>
+                    </div>
+
+                    <div class="demo-area">
+                        <h4>💡 Demo Visual:</h4>
+                        <div class="grid-gallery">
+                            <div class="grid-item">📷 1</div>
+                            <div class="grid-item">📷 2</div>
+                            <div class="grid-item">📷 3</div>
+                            <div class="grid-item">📷 4</div>
+                            <div class="grid-item">📷 5</div>
+                            <div class="grid-item">📷 6</div>
+                        </div>
+                    </div>
+
+                    <div class="code-section">
+                        <h4>💻 Código CSS:</h4>
+                        <pre><code>.grid-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.grid-item {
+  aspect-ratio: 1;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  border-radius: 8px;
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NIVEL 4 -->
+    <section id="nivel4" class="level-section">
+        <div class="container">
+            <div class="level-header">
+                <h2>🟣 NIVEL 4 – Efectos Visuales (WOW)</h2>
+                <p>Aquí la gente se emociona 🔥</p>
+            </div>
+
+            <!-- Ejercicio 9: Hover y Transiciones -->
+            <div class="exercise-card">
+                <div class="exercise-header">
+                    <h3>9️⃣ Hover y Transiciones</h3>
+                    <span class="badge">:hover, transition, transform</span>
+                </div>
+                
+                <div class="exercise-content">
+                    <div class="explanation">
+                        <h4>🎯 Objetivo:</h4>
+                        <p>Crear interactividad: botón que cambia de color y crece al pasar el mouse</p>
+                        
+                        <h4>📝 Conceptos:</h4>
+                        <ul>
+                            <li><code>:hover</code>: Pseudo-clase para interacción</li>
+                            <li><code>transition</code>: Anima los cambios</li>
+                            <li><code>transform</code>: Transforma elementos (escala, rotación, etc.)</li>
+                        </ul>
+                    </div>
+
+                    <div class="demo-area">
+                        <h4>💡 Demo Visual (pasa el mouse):</h4>
+                        <div class="button-demos">
+                            <button class="btn-basic">Sin efectos</button>
+                            <button class="btn-hover">Con hover</button>
+                            <button class="btn-scale">Con escala</button>
+                            <button class="btn-premium">Premium 🚀</button>
+                        </div>
+                    </div>
+
+                    <div class="code-section">
+                        <h4>💻 Código CSS:</h4>
+                        <pre><code>.btn-hover {
+  background-color: #667eea;
+  transition: all 0.3s ease;
+}
+
+.btn-hover:hover {
+  background-color: #764ba2;
+}
+
+.btn-scale {
+  background-color: #4ecdc4;
+  transition: all 0.3s ease;
+}
+
+.btn-scale:hover {
+  transform: scale(1.1);
+  box-shadow: 0 10px 25px rgba(78, 205, 196, 0.3);
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejercicio 10: Sombras -->
+            <div class="exercise-card">
+                <div class="exercise-header">
+                    <h3>🔟 Sombras Realistas</h3>
+                    <span class="badge">box-shadow</span>
+                </div>
+                
+                <div class="exercise-content">
+                    <div class="explanation">
+                        <h4>🎯 Objetivo:</h4>
+                        <p>Crear tarjetas tipo app moderna con sombras profesionales</p>
+                        
+                        <h4>📝 Conceptos:</h4>
+                        <ul>
+                            <li><code>box-shadow</code>: Añade sombras a elementos</li>
+                            <li>Sintaxis: x-offset y-offset blur spread color</li>
+                            <li>Las sombras dan profundidad y jerarquía visual</li>
+                        </ul>
+                    </div>
+
+                    <div class="demo-area">
+                        <h4>💡 Demo Visual:</h4>
+                        <div class="shadow-demos">
+                            <div class="shadow-card shadow-none">
+                                <h4>Sin sombra</h4>
+                                <p>Plano y aburrido</p>
+                            </div>
+                            <div class="shadow-card shadow-small">
+                                <h4>Sombra pequeña</h4>
+                                <p>Sutil elevación</p>
+                            </div>
+                            <div class="shadow-card shadow-medium">
+                                <h4>Sombra media</h4>
+                                <p>Más profundidad</p>
+                            </div>
+                            <div class="shadow-card shadow-large">
+                                <h4>Sombra grande</h4>
+                                <p>Máxima elevación</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="code-section">
+                        <h4>💻 Código CSS:</h4>
+                        <pre><code>.shadow-small {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.shadow-medium {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.shadow-large {
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Hover effect */
+.shadow-card:hover {
+  box-shadow: 0 15px 35px rgba(102, 126, 234, 0.3);
+  transform: translateY(-5px);
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NIVEL 5 -->
+    <section id="nivel5" class="level-section">
+        <div class="container">
+            <div class="level-header">
+                <h2>🔴 NIVEL 5 – Responsive (Nivel Dios)</h2>
+                <p>Diseños que se adaptan a cualquier pantalla</p>
+            </div>
+
+            <!-- Ejercicio 11: Media Queries -->
+            <div class="exercise-card">
+                <div class="exercise-header">
+                    <h3>1️⃣1️⃣ Media Queries</h3>
+                    <span class="badge">@media, responsive design</span>
+                </div>
+                
+                <div class="exercise-content">
+                    <div class="explanation">
+                        <h4>🎯 Objetivo:</h4>
+                        <p>Crear diseños que se adaptan a diferentes tamaños de pantalla</p>
+                        
+                        <h4>📝 Conceptos:</h4>
+                        <ul>
+                            <li><code>@media</code>: Aplica estilos según condiciones</li>
+                            <li>Mobile-first vs Desktop-first</li>
+                            <li>Breakpoints comunes: 768px (tablet), 1024px (desktop)</li>
+                        </ul>
+                    </div>
+
+                    <div class="demo-area">
+                        <h4>💡 Demo Visual (cambia el tamaño de la ventana):</h4>
+                        <div class="responsive-demo">
+                            <div class="responsive-grid">
+                                <div class="responsive-item">1</div>
+                                <div class="responsive-item">2</div>
+                                <div class="responsive-item">3</div>
+                                <div class="responsive-item">4</div>
+                            </div>
+                            <p class="demo-label">👆 Esta grid cambia de 4 columnas → 2 → 1 según el tamaño</p>
+                        </div>
+                    </div>
+
+                    <div class="code-section">
+                        <h4>💻 Código CSS:</h4>
+                        <pre><code>/* Desktop (por defecto) */
+.responsive-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .responsive-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .responsive-grid {
+    grid-template-columns: 1fr;
+  }
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejercicio 12: Reto Final -->
+            <div class="exercise-card final-challenge">
+                <div class="exercise-header">
+                    <h3>1️⃣2️⃣ 🔥 RETO FINAL - Card de Producto</h3>
+                    <span class="badge">Todos los conceptos</span>
+                </div>
+                
+                <div class="exercise-content">
+                    <div class="explanation">
+                        <h4>🎯 Objetivo:</h4>
+                        <p>Crear una tarjeta de producto profesional que incluya TODOS los conceptos aprendidos</p>
+                        
+                        <h4>📝 Requisitos:</h4>
+                        <ul>
+                            <li>✅ Imagen del producto</li>
+                            <li>✅ Título y descripción</li>
+                            <li>✅ Precio destacado</li>
+                            <li>✅ Botón con hover effect</li>
+                            <li>✅ Sombras y bordes redondeados</li>
+                            <li>✅ Responsive (se adapta a móvil)</li>
+                        </ul>
+                    </div>
+
+                    <div class="demo-area">
+                        <h4>💡 Demo Visual:</h4>
+                        <div class="product-cards">
+                            <div class="product-card">
+                                <div class="product-image">
+                                    <div class="product-badge">NUEVO</div>
+                                    🎮
+                                </div>
+                                <div class="product-content">
+                                    <h3 class="product-title">Producto Premium</h3>
+                                    <p class="product-description">Descripción del producto con todas las características increíbles que tiene.</p>
+                                    <div class="product-price">
+                                        <span class="price-old">$199.99</span>
+                                        <span class="price-current">$149.99</span>
+                                    </div>
+                                    <button class="product-button">Agregar al carrito 🛒</button>
+                                </div>
+                            </div>
+
+                            <div class="product-card">
+                                <div class="product-image">
+                                    <div class="product-badge hot">HOT</div>
+                                    🎧
+                                </div>
+                                <div class="product-content">
+                                    <h3 class="product-title">Auriculares Pro</h3>
+                                    <p class="product-description">Sonido de alta calidad con cancelación de ruido activa.</p>
+                                    <div class="product-price">
+                                        <span class="price-old">$299.99</span>
+                                        <span class="price-current">$249.99</span>
+                                    </div>
+                                    <button class="product-button">Agregar al carrito 🛒</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="code-section">
+                        <h4>💻 Código CSS Completo:</h4>
+                        <pre><code>.product-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  max-width: 320px;
+}
+
+.product-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 35px rgba(102, 126, 234, 0.3);
+}
+
+.product-image {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  position: relative;
+}
+
+.product-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #ff6b6b;
+  color: white;
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.product-content {
+  padding: 1.5rem;
+}
+
+.product-button {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.product-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .product-cards {
+    flex-direction: column;
+  }
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <p>🎨 Clase de CSS - De Cero a Pro</p>
+            <p>Hecho con ❤️ para aprender CSS de forma visual</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

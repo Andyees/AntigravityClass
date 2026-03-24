@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini Poke-Buscador</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; display: flex; flex-direction: column; align-items: center; background: #ffde00; height: 100vh; margin: 0; justify-content: center; }
+        .card { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 0 #cc0000; text-align: center; min-width: 250px; }
+        input { padding: 10px; border: 2px solid #3b4cca; border-radius: 5px; outline: none; }
+        button { padding: 10px; background: #3b4cca; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        img { width: 150px; display: none; }
+        h2 { text-transform: capitalize; color: #3b4cca; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Poké-Busca</h1>
+        <input type="text" id="pokeNombre" placeholder="Nombre (ej: pikachu)">
+        <button id="btnBuscar">Buscar</button>
+
+        <h2 id="nombreRes"></h2>
+        <img id="imgRes" src="" alt="pokemon">
+        <p id="errorMsg" style="color: red;"></p>
+    </div>
+
+    <script>
+        const btn = document.getElementById('btnBuscar');
+        const input = document.getElementById('pokeNombre');
+        
+        const buscarPokemon = async () => {
+            const nombre = input.value.toLowerCase();
+            const error = document.getElementById('errorMsg');
+            const imagen = document.getElementById('imgRes');
+            const h2 = document.getElementById('nombreRes');
+
+            error.innerText = ""; // Limpiar errores
+
+            try {
+                const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${nombre}`);
+                
+                if (!res.ok) throw new Error("¡No existe!");
+
+                const data = await res.json();
+
+                // Mostrar datos
+                h2.innerText = data.name;
+                imagen.src = data.sprites.front_default;
+                imagen.style.display = 'inline-block';
+
+            } catch (err) {
+                h2.innerText = "";
+                imagen.style.display = 'none';
+                error.innerText = "❌ Pokémon no encontrado";
+            }
+        };
+
+        btn.addEventListener('click', buscarPokemon);
+    </script>
+</body>
+</html>

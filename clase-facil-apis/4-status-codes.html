@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Entendiendo los Códigos HTTP</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; background: #fdfdfd; }
+        .code-display { font-size: 5rem; font-weight: bold; margin: 20px; }
+        .msg { font-size: 1.5rem; color: #555; }
+        .green { color: #2ecc71; }
+        .red { color: #e74c3c; }
+        button { padding: 10px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <h1>¿Qué dice el Servidor? 📡</h1>
+    <div class="code-display" id="statusCode">---</div>
+    <div class="msg" id="statusMsg">Presiona un botón para probar</div>
+
+    <br><br>
+    <button onclick="probarHttp('200')">Hacer todo BIEN (200)</button>
+    <button onclick="probarHttp('404')">Pedir algo que NO EXISTE (404)</button>
+    <button onclick="probarHttp('500')">Simular ERROR de servidor (500)</button>
+
+    <script>
+        const codeDiv = document.getElementById('statusCode');
+        const msgDiv = document.getElementById('statusMsg');
+
+        const probarHttp = async (codigo) => {
+            // Usamos una API especial que devuelve el código que le pidamos
+            const url = `https://httpstat.us/${codigo}`;
+            
+            try {
+                const res = await fetch(url);
+                
+                codeDiv.innerText = res.status;
+                codeDiv.className = `code-display ${res.ok ? 'green' : 'red'}`;
+
+                if (res.status === 200) msgDiv.innerText = "✅ Todo salió perfecto (OK)";
+                if (res.status === 404) msgDiv.innerText = "❌ Error: No se encontró (Not Found)";
+                if (res.status === 500) msgDiv.innerText = "🔥 Error: El servidor explotó (Internal Error)";
+
+            } catch (err) {
+                msgDiv.innerText = "Error de conexión total";
+            }
+        };
+    </script>
+</body>
+</html>

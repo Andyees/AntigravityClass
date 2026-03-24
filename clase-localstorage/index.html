@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dominando Local Storage - Clase Interactiva</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --bg: #f8fafc;
+            --text: #1e293b;
+            --card-bg: rgba(255, 255, 255, 0.8);
+            --border: #e2e8f0;
+            --accent: #ec4899;
+            --glass: rgba(255, 255, 255, 0.4);
+            --radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Dark Mode Variables */
+        [data-theme="dark"] {
+            --bg: #0f172a;
+            --text: #f1f5f9;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --border: #334155;
+            --glass: rgba(15, 23, 42, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            transition: var(--transition);
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.2);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Card Styles */
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Theory Section */
+        .theory-list {
+            list-style: none;
+        }
+
+        .theory-list li {
+            padding: 10px 15px;
+            border-left: 3px solid var(--primary);
+            background: var(--glass);
+            margin-bottom: 15px;
+            border-radius: 0 var(--radius) var(--radius) 0;
+        }
+
+        code {
+            background: #1e293b;
+            color: #38bdf8;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        /* Forms and Interactive Elements */
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 12px 20px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text);
+            outline: none;
+            transition: var(--transition);
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+
+        button {
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            border: none;
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        button:hover {
+            background: var(--primary-hover);
+            transform: scale(1.02);
+        }
+
+        button.secondary {
+            background: var(--accent);
+        }
+
+        button.outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        /* Results Visualization */
+        .display-box {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: var(--radius);
+            background: var(--glass);
+            border: 1px dashed var(--border);
+            min-height: 50px;
+            text-align: center;
+            font-style: italic;
+            color: var(--text);
+        }
+
+        .item-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 15px;
+            background: var(--card-bg);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            border: 1px solid var(--border);
+        }
+
+        /* Utility classes */
+        .mt-4 { margin-top: 1rem; }
+        .text-center { text-align: center; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+        @media (max-width: 600px) {
+            .grid { grid-template-columns: 1fr; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container text-center">
+            <h1>🚀 Local Storage 101</h1>
+            <p>Guía interactiva para aprender a persistir datos en el navegador del usuario.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- SEC 1: ¿Qué es? -->
+        <section class="card">
+            <h2>📚 Conceptos Clave</h2>
+            <ul class="theory-list">
+                <li><strong>Local Storage:</strong> Almacena datos en el navegador de forma permanente (no expiran al cerrar el navegador).</li>
+                <li><strong>Capacidad:</strong> Hasta 5MB a 10MB (mucho más que las Cookies).</li>
+                <li><strong>Formato:</strong> Solo guarda strings (cadenas de texto). Para guardar objetos usaremos <code>JSON.stringify()</code>.</li>
+                <li><strong>Seguridad:</strong> Se limita al dominio (Same-origin policy).</li>
+            </ul>
+        </section>
+
+        <!-- SEC 2: Los 4 Fantásticos (Métodos) -->
+        <section class="card">
+            <h2>⚡ Métodos Principales</h2>
+            <div class="grid">
+                <div>
+                    <ul class="theory-list">
+                        <li><code>localStorage.setItem('llave', 'valor')</code></li>
+                        <li><code>localStorage.getItem('llave')</code></li>
+                        <li><code>localStorage.removeItem('llave')</code></li>
+                        <li><code>localStorage.clear()</code></li>
+                    </ul>
+                </div>
+                <div class="display-box" id="method-demo">
+                    Prueba los métodos usando la consola o los ejemplos de abajo.
+                </div>
+            </div>
+        </section>
+
+        <!-- EJEMPLO 1: Persistencia de Tema -->
+        <section class="card">
+            <h2>🎨 Ejemplo 1: Preferencia de Tema</h2>
+            <p>Cambia el tema de fondo. Si recargas la página, la preferencia se mantiene.</p>
+            <div class="input-group">
+                <button id="theme-btn">Cambiar a Tema Oscuro</button>
+            </div>
+        </section>
+
+        <!-- EJEMPLO 2: Recordar Usuario -->
+        <section class="card">
+            <h2>👤 Ejemplo 2: Recordar Usuario</h2>
+            <p>Escribe tu nombre para que la aplicación te salude siempre que vuelvas.</p>
+            <div class="input-group">
+                <input type="text" id="user-input" placeholder="Tu nombre artístico...">
+                <button id="save-user-btn">Guardar Nombre</button>
+                <button id="clear-user-btn" class="outline">Borrar</button>
+            </div>
+            <div class="display-box" id="welcome-msg">
+                ¡Hola! Aún no te conozco.
+            </div>
+        </section>
+
+        <!-- EJEMPLO 3: Objetos Complejos (JSON) -->
+        <section class="card">
+            <h2>🛒 Ejemplo 3: Lista de Tareas (JSON Array)</h2>
+            <p>Para guardar arrays u objetos complejos, debemos transformarlos a JSON string.</p>
+            <div class="input-group">
+                <input type="text" id="todo-input" placeholder="Nueva tarea...">
+                <button id="add-todo-btn" class="secondary">Añadir Tarea</button>
+            </div>
+            <ul class="item-list" id="todo-list">
+                <!-- Se llenará dinámicamente -->
+            </ul>
+            <button id="clear-todos-btn" class="outline mt-4" style="width: 100%;">Limpiar todas las tareas</button>
+        </section>
+
+    </main>
+
+    <script>
+        /**
+         * LÓGICA DE LA CLASE
+         */
+
+        // --- REFERENCIAS AL DOM ---
+        const themeBtn = document.getElementById('theme-btn');
+        const userInput = document.getElementById('user-input');
+        const saveUserBtn = document.getElementById('save-user-btn');
+        const clearUserBtn = document.getElementById('clear-user-btn');
+        const welcomeMsg = document.getElementById('welcome-msg');
+        
+        const todoInput = document.getElementById('todo-input');
+        const addTodoBtn = document.getElementById('add-todo-btn');
+        const todoListUI = document.getElementById('todo-list');
+        const clearTodosBtn = document.getElementById('clear-todos-btn');
+
+        // ==========================================
+        // 🎨 EJEMPLO 1: TEMAS (Persistencia simple)
+        // ==========================================
+        
+        // 1. Al cargar, verificar si hay un tema guardado
+        const currentTheme = localStorage.getItem('theme');
+        if (currentTheme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            themeBtn.innerText = 'Cambiar a Tema Claro';
+        }
+
+        themeBtn.addEventListener('click', () => {
+            let theme = document.documentElement.getAttribute('data-theme');
+            
+            if (theme === 'dark') {
+                // Cambiar a claro
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                themeBtn.innerText = 'Cambiar a Tema Oscuro';
+            } else {
+                // Cambiar a oscuro
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeBtn.innerText = 'Cambiar a Tema Claro';
+            }
+        });
+
+        // ==========================================
+        // 👤 EJEMPLO 2: NOMBRE (Uso de getItem/setItem)
+        // ==========================================
+
+        const updateWelcome = () => {
+            const name = localStorage.getItem('username');
+            if (name) {
+                welcomeMsg.innerHTML = `🌟 ¡Bienvenido de nuevo, <strong>${name}</strong>!`;
+            } else {
+                welcomeMsg.innerText = '¡Hola! Aún no te conozco.';
+            }
+        };
+
+        saveUserBtn.addEventListener('click', () => {
+            const name = userInput.value.trim();
+            if (name) {
+                localStorage.setItem('username', name);
+                userInput.value = '';
+                updateWelcome();
+            }
+        });
+
+        clearUserBtn.addEventListener('click', () => {
+            localStorage.removeItem('username');
+            updateWelcome();
+        });
+
+        updateWelcome();
+
+        // ==========================================
+        // 🛒 EJEMPLO 3: TODO LIST (JSON.stringify / parse)
+        // ==========================================
+
+        let todos = [];
+
+        // 1. Cargar tareas iniciales
+        const loadTodos = () => {
+            const storedTodos = localStorage.getItem('my_todos');
+            if (storedTodos) {
+                // ¡IMPORTANTE! Deserializar (Convertir de String a Array)
+                todos = JSON.parse(storedTodos);
+                renderTodos();
+            }
+        };
+
+        const renderTodos = () => {
+            todoListUI.innerHTML = '';
+            todos.forEach((task, index) => {
+                const li = document.createElement('li');
+                li.className = 'list-item';
+                li.innerHTML = `
+                    <span>${task}</span>
+                    <button onclick="deleteTodo(${index})" style="padding: 5px 10px; background: #ef4444; font-size: 0.8rem;">Eliminar</button>
+                `;
+                todoListUI.appendChild(li);
+            });
+        };
+
+        const saveTodos = () => {
+            // ¡IMPORTANTE! Serializar (Convertir de Array/Objeto a String)
+            localStorage.setItem('my_todos', JSON.stringify(todos));
+        };
+
+        addTodoBtn.addEventListener('click', () => {
+            const text = todoInput.value.trim();
+            if (text) {
+                todos.push(text);
+                todoInput.value = '';
+                saveTodos();
+                renderTodos();
+            }
+        });
+
+        window.deleteTodo = (index) => {
+            todos.splice(index, 1);
+            saveTodos();
+            renderTodos();
+        };
+
+        clearTodosBtn.addEventListener('click', () => {
+            todos = [];
+            localStorage.removeItem('my_todos');
+            renderTodos();
+        });
+
+        loadTodos();
+
+    </script>
+</body>
+</html>

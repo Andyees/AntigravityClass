@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>🐶 Dog Mania</title>
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #fff5f5; text-align: center; padding: 50px; }
+        .gallery { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-top: 30px; }
+        .card { width: 300px; background: white; border-radius: 20px; padding: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        img { width: 100%; height: 250px; border-radius: 15px; object-fit: cover; }
+        button { background: #ff4757; color: white; border: none; padding: 15px 30px; border-radius: 50px; font-size: 1.1rem; cursor: pointer; transition: 0.3s; }
+        button:hover { transform: scale(1.1); background: #ff6b81; }
+    </style>
+</head>
+<body>
+
+    <h1>🐶 Dog Mania</h1>
+    <p>Pulsa el botón para ver una nueva jauría</p>
+    <button id="loadBtn">¡Traer 6 Perritos!</button>
+
+    <div class="gallery" id="gallery">
+        <!-- Perritos aquí -->
+    </div>
+
+    <script>
+        const gallery = document.getElementById('gallery');
+        const btn = document.getElementById('loadBtn');
+
+        const loadDogs = async () => {
+            gallery.innerHTML = '<p>Llamando a los perritos...</p>';
+            
+            try {
+                // Pedimos 6 imágenes al azar
+                const res = await fetch('https://dog.ceo/api/breeds/image/random/6');
+                const data = await res.json();
+
+                renderDogs(data.message);
+            } catch (err) {
+                gallery.innerHTML = '<p>Error perruno</p>';
+            }
+        };
+
+        const renderDogs = (urls) => {
+            gallery.innerHTML = "";
+            urls.forEach(url => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `<img src="${url}" alt="Doge">`;
+                gallery.appendChild(card);
+            });
+        };
+
+        btn.addEventListener('click', loadDogs);
+
+        // Carga inicial
+        loadDogs();
+    </script>
+</body>
+</html>
